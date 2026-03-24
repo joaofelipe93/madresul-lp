@@ -1,0 +1,2479 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Madresul Engenharia — Laudos Técnicos e Inspeção Predial</title>
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* ─ Brand palette ─ */
+        --gold: #a67c3a;
+        --gold-mid: #c49a4a;
+        --gold-light: #e8c06a;
+        --gold-pale: #faf4e8;
+        --gold-pale2: #f5edd8;
+
+        /* ─ Neutrals ─ */
+        --ink: #0d0d0d;
+        --ink2: #1c1c1c;
+        --ink3: #2a2a2a;
+        --gray-700: #4b5563;
+        --gray-500: #6b7280;
+        --gray-300: #d1d5db;
+        --gray-100: #f4f4f2;
+        --white: #fafaf8;
+
+        /* ─ Semantic ─ */
+        --surface: #ffffff;
+        --surface2: #f7f5f0;
+        --border: #e8e5de;
+        --border2: #d4d0c8;
+
+        /* ─ Spacing scale (8px base) ─ */
+        --sp-1: 8px;
+        --sp-2: 16px;
+        --sp-3: 24px;
+        --sp-4: 32px;
+        --sp-5: 40px;
+        --sp-6: 48px;
+        --sp-8: 64px;
+        --sp-10: 80px;
+        --sp-12: 96px;
+
+        /* ─ Radius ─ */
+        --r-sm: 8px;
+        --r-md: 14px;
+        --r-lg: 22px;
+        --r-xl: 32px;
+        --r-pill: 999px;
+
+        /* ─ Shadows ─ */
+        --shadow-xs:
+          0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+        --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.07);
+        --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 20px 64px rgba(0, 0, 0, 0.14);
+        --shadow-gold: 0 8px 32px rgba(166, 124, 58, 0.28);
+
+        /* ─ Transitions ─ */
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+        --dur-fast: 180ms;
+        --dur-base: 260ms;
+        --dur-slow: 420ms;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--white);
+        color: var(--ink);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+      ::selection {
+        background: var(--gold-pale2);
+        color: var(--ink);
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* ─────────────────────────────────────
+         REVEAL / ANIMATION SYSTEM
+      ───────────────────────────────────── */
+      .rv {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity var(--dur-slow) var(--ease-out),
+          transform var(--dur-slow) var(--ease-out);
+      }
+      .rv.on {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .rv-d1 {
+        transition-delay: 80ms;
+      }
+      .rv-d2 {
+        transition-delay: 160ms;
+      }
+      .rv-d3 {
+        transition-delay: 240ms;
+      }
+      .rv-left {
+        transform: translateX(-20px);
+      }
+      .rv-left.on {
+        transform: translateX(0);
+      }
+      .rv-scale {
+        transform: scale(0.96);
+        opacity: 0;
+      }
+      .rv-scale.on {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      /* ─────────────────────────────────────
+         LAYOUT UTILS
+      ───────────────────────────────────── */
+      .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 var(--sp-3);
+      }
+
+      /* ─────────────────────────────────────
+         TYPE SYSTEM
+      ───────────────────────────────────── */
+      /* Display serif — para títulos grandes */
+      .serif {
+        font-family: "Instrument Serif", Georgia, serif;
+      }
+
+      /* Overline label */
+      .label {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sp-1);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: var(--sp-2);
+      }
+      .label::before {
+        content: "";
+        display: block;
+        width: 20px;
+        height: 1.5px;
+        background: var(--gold);
+        flex-shrink: 0;
+      }
+
+      /* Chip pill */
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--gold);
+        background: var(--gold-pale);
+        border: 1px solid rgba(166, 124, 58, 0.18);
+        padding: 5px 14px;
+        border-radius: var(--r-pill);
+        margin-bottom: var(--sp-2);
+      }
+      .chip-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--gold);
+        flex-shrink: 0;
+      }
+
+      /* Heading scale */
+      .h1 {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(44px, 6vw, 76px);
+        font-weight: 400;
+        line-height: 1.06;
+        letter-spacing: -0.01em;
+        color: #fff;
+      }
+      .h2 {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(30px, 3.8vw, 48px);
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+      .h3 {
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--ink);
+      }
+      .lead {
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1.78;
+        color: var(--gray-500);
+      }
+      .accent {
+        color: var(--gold);
+      }
+      .accent-italic {
+        color: var(--gold);
+        font-style: italic;
+      }
+
+      /* ─────────────────────────────────────
+         BUTTON SYSTEM
+      ───────────────────────────────────── */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sp-1);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        border: none;
+        cursor: pointer;
+        white-space: nowrap;
+        padding: 13px 26px;
+        border-radius: var(--r-pill);
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform var(--dur-fast) var(--ease-out),
+          box-shadow var(--dur-base) var(--ease-out),
+          background var(--dur-fast) var(--ease-in-out),
+          color var(--dur-fast) var(--ease-in-out);
+      }
+      /* Shimmer on hover */
+      .btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          105deg,
+          transparent 40%,
+          rgba(255, 255, 255, 0.18) 50%,
+          transparent 60%
+        );
+        transform: translateX(-100%);
+        transition: transform 0.5s var(--ease-out);
+        pointer-events: none;
+      }
+      .btn:hover::after {
+        transform: translateX(100%);
+      }
+      .btn:active {
+        transform: scale(0.97) !important;
+      }
+
+      .btn-gold {
+        background: var(--gold);
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(166, 124, 58, 0.2);
+      }
+      .btn-gold:hover {
+        background: var(--gold-mid);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-gold);
+      }
+      .btn-dark {
+        background: var(--ink);
+        color: #fff;
+        box-shadow: var(--shadow-xs);
+      }
+      .btn-dark:hover {
+        background: var(--ink3);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--border2);
+        box-shadow: var(--shadow-xs);
+      }
+      .btn-outline:hover {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--gray-500);
+        font-size: 14px;
+        font-weight: 500;
+        padding: 12px 0;
+        border-radius: 0;
+        border-bottom: 1px solid var(--border2);
+        gap: 6px;
+      }
+      .btn-ghost::after {
+        display: none;
+      }
+      .btn-ghost:hover {
+        color: var(--ink);
+        border-color: var(--gold);
+      }
+      .btn-ghost svg {
+        transition: transform var(--dur-base) var(--ease-out);
+      }
+      .btn-ghost:hover svg {
+        transform: translateX(5px);
+      }
+      .btn-wa {
+        background: #25d366;
+        color: #fff;
+        box-shadow: 0 4px 16px rgba(37, 211, 102, 0.25);
+      }
+      .btn-wa:hover {
+        background: #1cb958;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(37, 211, 102, 0.35);
+      }
+      .btn-sm {
+        padding: 9px 18px;
+        font-size: 13px;
+      }
+      .btn-lg {
+        padding: 15px 34px;
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      /* ─────────────────────────────────────
+         NAV — floating pill
+      ───────────────────────────────────── */
+      #nav {
+        position: fixed;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        width: calc(100% - 32px);
+        max-width: 1160px;
+        background: rgba(250, 250, 248, 0.82);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: var(--r-xl);
+        box-shadow:
+          0 2px 20px rgba(0, 0, 0, 0.07),
+          0 0 0 0.5px rgba(0, 0, 0, 0.04);
+        transition: all var(--dur-base) var(--ease-out);
+      }
+      #nav.scrolled {
+        top: 8px;
+        background: rgba(250, 250, 248, 0.95);
+        box-shadow:
+          0 4px 32px rgba(0, 0, 0, 0.1),
+          0 0 0 0.5px rgba(0, 0, 0, 0.06);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+      }
+      .nav-logo img {
+        height: 32px;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+      }
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--gray-500);
+        padding: 7px 13px;
+        border-radius: var(--r-md);
+        transition:
+          color var(--dur-fast),
+          background var(--dur-fast);
+        letter-spacing: 0.01em;
+      }
+      .nav-links a:hover {
+        color: var(--ink);
+        background: rgba(0, 0, 0, 0.04);
+      }
+      .nav-links a.active {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-phone {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 13px;
+        border-radius: var(--r-md);
+        background: var(--gray-100);
+        transition: background var(--dur-fast);
+      }
+      .nav-phone:hover {
+        background: var(--border);
+      }
+      .nav-phone svg {
+        color: var(--gold);
+      }
+      .nav-burger {
+        display: none;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--r-md);
+        background: var(--gray-100);
+        border: none;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .nav-burger span {
+        width: 16px;
+        height: 1.5px;
+        background: var(--ink);
+        border-radius: 2px;
+        display: block;
+      }
+
+      /* ─────────────────────────────────────
+         MOBILE MENU
+      ───────────────────────────────────── */
+      #mob-menu {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(250, 250, 248, 0.97);
+        backdrop-filter: blur(24px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      #mob-menu.open {
+        display: flex;
+      }
+      #mob-menu a {
+        font-family: "Instrument Serif", serif;
+        font-size: 28px;
+        font-weight: 400;
+        color: var(--ink);
+        padding: 12px 28px;
+        border-radius: var(--r-lg);
+        transition:
+          background var(--dur-fast),
+          color var(--dur-fast);
+        letter-spacing: -0.01em;
+      }
+      #mob-menu a:hover {
+        background: var(--gold-pale);
+        color: var(--gold);
+      }
+
+      /* ── HERO ── */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 120px 0 80px;
+        position: relative;
+        overflow: hidden;
+        background: var(--ink);
+      }
+      /* ── Vídeo de fundo ── */
+      .hero-video-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .hero-video-bg video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.85;
+      }
+      .hero-video-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          105deg,
+          rgba(15, 15, 15, 0.6) 0%,
+          rgba(15, 15, 15, 0.35) 55%,
+          rgba(15, 15, 15, 0.1) 100%
+        );
+      }
+      .hero-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-inner h1 {
+        font-size: clamp(48px, 6vw, 78px);
+        letter-spacing: 0.03em;
+        font-weight: 400;
+        line-height: 1.05;
+        color: transparent;
+        background: linear-gradient(110deg, #ffffff, #f8e9c2 50%, #ffffff);
+        background-clip: text;
+        -webkit-background-clip: text;
+        text-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+        transition:
+          transform 0.4s var(--ease-out),
+          opacity 0.4s var(--ease-out);
+      }
+      .hero-inner h1:hover {
+        transform: translateY(-2px) scale(1.01);
+        opacity: 0.96;
+      }
+      .hero-inner .lead {
+        color: rgba(255, 255, 255, 0.88);
+        font-size: clamp(16px, 2.2vw, 20px);
+        line-height: 1.5;
+        margin-top: 20px;
+        border-left: 3px solid var(--gold);
+        padding-left: 12px;
+        max-width: 520px;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        max-width: 720px;
+      }
+      .hero-left {
+      }
+      .hero-btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 32px 0 0;
+      }
+
+      /* Hero right (removido) */
+      .hero-right {
+        display: none;
+      }
+      .hero-main-img {
+        display: none;
+      }
+      .hero-top-line {
+        display: none;
+      }
+      .hero-eyebrow {
+        display: none;
+      }
+      .hero-title-wrap {
+      }
+      .hero-title {
+        font-size: clamp(40px, 5.5vw, 68px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: #fff;
+      }
+      .hero-title .accent {
+        color: var(--gold);
+      }
+      .hero-title em {
+        display: none;
+      }
+      .hero-title .line {
+        display: inline;
+      }
+      .hero-divider {
+        display: none;
+      }
+      .hero-sub {
+        display: none;
+      }
+      .hero-scroll-hint {
+        display: none;
+      }
+      .hero-location {
+        display: none;
+      }
+
+      /* Mobile adjustments */
+      @media (max-width: 600px) {
+        #hero {
+          padding: 80px 0 40px;
+        }
+        .lead {
+          margin-top: 12px !important;
+        }
+      }
+
+      /* ─────────────────────────────────────
+         TRUST STRIP
+      ───────────────────────────────────── */
+      #strip {
+        padding: var(--sp-4) 0;
+        background: var(--surface2);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .strip-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 var(--sp-3);
+        display: flex;
+        align-items: center;
+        gap: var(--sp-6);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .strip-inner::-webkit-scrollbar {
+        display: none;
+      }
+      .strip-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--gray-500);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .strip-divider {
+        width: 1px;
+        height: 20px;
+        background: var(--border2);
+        flex-shrink: 0;
+      }
+      .strip-items {
+        display: flex;
+        align-items: center;
+        gap: var(--sp-5);
+      }
+      .strip-item {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--gray-500);
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .strip-item::before {
+        content: "";
+        display: block;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--gold);
+        flex-shrink: 0;
+      }
+
+      /* ─────────────────────────────────────
+         SECTION HEADER
+      ───────────────────────────────────── */
+      .sec-header {
+        text-align: center;
+        margin-bottom: var(--sp-8);
+      }
+      .sec-header .lead {
+        margin: 14px auto 0;
+        max-width: 500px;
+      }
+
+      /* ─────────────────────────────────────
+         SERVIÇOS — 4-col cards
+      ───────────────────────────────────── */
+      #servicos {
+        padding: var(--sp-8) 0;
+        background: var(--surface2);
+      }
+      .serv-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .serv-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
+        padding: 26px 22px;
+        transition:
+          border-color var(--dur-base) var(--ease-out),
+          background var(--dur-base) var(--ease-out),
+          transform var(--dur-base) var(--ease-out),
+          box-shadow var(--dur-base) var(--ease-out);
+        cursor: default;
+      }
+      .serv-card:hover {
+        border-color: rgba(166, 124, 58, 0.35);
+        background: var(--gold-pale);
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+      }
+      .serv-icon-wrap {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--r-sm);
+        background: var(--gold-pale2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-bottom: var(--sp-2);
+        transition: background var(--dur-base);
+      }
+      .serv-card:hover .serv-icon-wrap {
+        background: rgba(166, 124, 58, 0.18);
+      }
+      .serv-n {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--gold);
+        letter-spacing: 0.14em;
+        margin-bottom: 6px;
+        opacity: 0.8;
+      }
+      .serv-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        line-height: 1.35;
+        color: var(--ink);
+      }
+      .serv-desc {
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.68;
+        color: var(--gray-500);
+      }
+
+      /* ─────────────────────────────────────
+         SOBRE — 2-col
+      ───────────────────────────────────── */
+      #sobre {
+        padding: var(--sp-12) 0;
+        background: var(--surface2);
+      }
+      .sobre-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--sp-10);
+        align-items: center;
+      }
+      .sobre-img-area {
+        position: relative;
+        overflow: visible;
+        transition: transform 0.35s var(--ease-out);
+      }
+      .sobre-img-area:hover {
+        transform: translateY(-4px);
+      }
+      .sobre-img-area .sobre-img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        display: block;
+        border-radius: var(--r-xl);
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.25);
+        transition:
+          transform 0.45s var(--ease-out),
+          filter 0.45s var(--ease-out),
+          box-shadow 0.35s var(--ease-out);
+      }
+      .sobre-img-area:hover .sobre-img {
+        transform: scale(1.02);
+        filter: brightness(1.05);
+        box-shadow: 0 25px 68px rgba(0, 0, 0, 0.3);
+      }
+      .sobre-main-img {
+        width: 100%;
+        aspect-ratio: 16/10;
+        border-radius: calc(var(--r-xl) * 1.2);
+        background: linear-gradient(
+          160deg,
+          rgba(232, 224, 208, 0.95),
+          rgba(200, 186, 160, 0.95)
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: rgba(0, 0, 0, 0.24);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        overflow: hidden;
+        box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+        transition:
+          transform 0.45s var(--ease-out),
+          box-shadow 0.45s var(--ease-out),
+          filter 0.45s var(--ease-out);
+      }
+      .sobre-main-img:hover {
+        transform: translateY(-4px) scale(1.015);
+        box-shadow: 0 42px 72px rgba(0, 0, 0, 0.34);
+        filter: brightness(1.04) contrast(1.02);
+      }
+      .sobre-main-img svg {
+        opacity: 0.22;
+      }
+      .sobre-float-card {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        background: var(--surface);
+        border-radius: var(--r-lg);
+        padding: 18px 22px;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 190px;
+      }
+      .sobre-float-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--r-sm);
+        background: var(--gold-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .sobre-float-icon svg {
+        color: var(--gold);
+      }
+      .sobre-float-body {
+      }
+      .sobre-float-n {
+        font-family: "Instrument Serif", serif;
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+      .sobre-float-n span {
+        color: var(--gold);
+      }
+      .sobre-float-l {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--gray-500);
+        margin-top: 3px;
+      }
+      .sobre-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: var(--sp-4) 0 var(--sp-4);
+      }
+      .sobre-item {
+        display: flex;
+        gap: 14px;
+        padding: 14px 18px;
+        background: var(--surface);
+        border-radius: var(--r-md);
+        border: 1px solid var(--border);
+        transition:
+          border-color var(--dur-fast),
+          box-shadow var(--dur-fast);
+      }
+      .sobre-item:hover {
+        border-color: rgba(166, 124, 58, 0.3);
+        box-shadow: var(--shadow-xs);
+      }
+      .sobre-item-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--r-sm);
+        background: var(--gold-pale);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        flex-shrink: 0;
+      }
+      .sobre-item-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 2px;
+      }
+      .sobre-item-desc {
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--gray-500);
+        line-height: 1.55;
+      }
+
+      /* ── STATS ── */
+      #stats {
+        padding: var(--sp-12) 0;
+        background: var(--ink);
+        position: relative;
+        overflow: hidden;
+      }
+      #stats::before {
+        content: "";
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(166, 124, 58, 0.1) 0%,
+          transparent 65%
+        );
+        top: 50%;
+        left: 30%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+      #stats::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(166, 124, 58, 0.5),
+          transparent
+        );
+      }
+      .stats-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--sp-10);
+        align-items: center;
+        position: relative;
+      }
+      .stats-left {
+      }
+      .stats-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold-mid);
+        margin-bottom: var(--sp-3);
+      }
+      .stats-tag::before {
+        content: "";
+        width: 20px;
+        height: 1px;
+        background: var(--gold-mid);
+      }
+      .stats-heading {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(30px, 4vw, 48px);
+        font-weight: 400;
+        color: #fff;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        margin-bottom: var(--sp-3);
+      }
+      .stats-heading span {
+        color: var(--gold-mid);
+      }
+      .stats-desc {
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.78;
+        color: rgba(255, 255, 255, 0.4);
+        max-width: 400px;
+        margin-bottom: var(--sp-4);
+      }
+      .stats-divider {
+        width: 40px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--gold-mid), transparent);
+        margin-bottom: var(--sp-4);
+      }
+      /* Cards — fundo escuro com bordas sutis */
+      .stats-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .stat-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--r-lg);
+        padding: 28px 24px;
+        transition:
+          background var(--dur-base),
+          border-color var(--dur-base),
+          transform var(--dur-base);
+      }
+      .stat-card:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(166, 124, 58, 0.4);
+        transform: translateY(-3px);
+      }
+      .stat-value {
+        font-family: "Instrument Serif", serif;
+        font-size: 44px;
+        font-weight: 400;
+        color: var(--gold-light);
+        line-height: 1;
+        letter-spacing: -0.02em;
+        margin-bottom: 10px;
+      }
+      .stat-value sup {
+        font-size: 0.45em;
+        vertical-align: super;
+      }
+      .stat-info {
+      }
+      .stat-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.3;
+        margin-bottom: 4px;
+      }
+      .stat-sublabel {
+        font-size: 12px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.3);
+        line-height: 1.5;
+      }
+
+      /* ─────────────────────────────────────
+         DIFERENCIAIS — accordion + image
+      ───────────────────────────────────── */
+      #diferenciais {
+        padding: var(--sp-12) 0;
+        background: var(--ink2);
+        position: relative;
+      }
+      /* Linha dourada no topo */
+      #diferenciais::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(166, 124, 58, 0.35),
+          transparent
+        );
+      }
+      .dif-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--sp-10);
+        align-items: start;
+      }
+      .dif-left .lead {
+        margin-bottom: var(--sp-5);
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .dif-left .h2 {
+        color: #fff;
+      }
+      .dif-left .label {
+        color: var(--gold-mid);
+      }
+      .dif-left .label::before {
+        background: var(--gold-mid);
+      }
+      .accordion {
+      }
+      .acc-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .acc-trigger {
+        width: 100%;
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 0;
+        text-align: left;
+        font-family: "DM Sans", sans-serif;
+        transition: color var(--dur-fast);
+      }
+      .acc-trigger:hover .acc-title {
+        color: var(--gold-mid);
+      }
+      .acc-num {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(166, 124, 58, 0.15);
+        color: var(--gold-mid);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        flex-shrink: 0;
+        transition:
+          background var(--dur-base),
+          color var(--dur-base);
+      }
+      .acc-item.open .acc-num {
+        background: var(--gold);
+        color: #fff;
+      }
+      .acc-title {
+        font-size: 15px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.85);
+        flex: 1;
+        transition: color var(--dur-fast);
+        letter-spacing: -0.01em;
+      }
+      .acc-arrow {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.4);
+        flex-shrink: 0;
+        transition:
+          transform var(--dur-base) var(--ease-out),
+          background var(--dur-base),
+          color var(--dur-base);
+        line-height: 1;
+      }
+      .acc-item.open .acc-arrow {
+        transform: rotate(45deg);
+        background: var(--gold);
+        color: #fff;
+      }
+      .acc-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s var(--ease-out);
+      }
+      .acc-item.open .acc-body {
+        max-height: 240px;
+      }
+      .acc-body-inner {
+        padding: 2px 0 20px 44px;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.78;
+        color: rgba(255, 255, 255, 0.38);
+      }
+      .dif-right {
+      }
+      .dif-img-area {
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        position: sticky;
+        top: 100px;
+        position: relative;
+      }
+      .dif-main-img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        background: linear-gradient(160deg, #e8e0d0, #c8baa0);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        color: rgba(0, 0, 0, 0.22);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+      }
+      .dif-main-img svg {
+        opacity: 0.22;
+      }
+
+      /* gallery removed */
+
+      /* Mobile adjustments for gallery to avoid image cropping */
+      @media (max-width: 860px) {
+        .dif-gallery {
+          position: relative;
+          top: auto;
+          border-radius: 20px;
+        }
+        .dif-gallery-track img {
+          height: 320px;
+          object-fit: cover;
+        }
+      }
+      @media (max-width: 600px) {
+        .dif-gallery-track img {
+          height: 220px;
+        }
+        .dif-gallery {
+          border-radius: 16px;
+        }
+      }
+
+      /* ─────────────────────────────────────
+         DEPOIMENTOS
+      ───────────────────────────────────── */
+      #depoimentos {
+        padding: var(--sp-12) 0;
+        background: var(--surface2);
+      }
+      .dep-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .dep-card {
+        background: var(--surface);
+        border-radius: var(--r-lg);
+        padding: 26px;
+        border: 1px solid var(--border);
+        transition:
+          border-color var(--dur-base) var(--ease-out),
+          transform var(--dur-base) var(--ease-out),
+          box-shadow var(--dur-base) var(--ease-out);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .dep-card:hover {
+        border-color: rgba(166, 124, 58, 0.3);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+      }
+      .dep-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .dep-stars {
+        color: var(--gold);
+        font-size: 13px;
+        letter-spacing: 1.5px;
+      }
+      .dep-google {
+        font-size: 10.5px;
+        font-weight: 500;
+        color: var(--gray-300);
+        letter-spacing: 0.04em;
+      }
+      .dep-txt {
+        font-family: "Instrument Serif", serif;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.72;
+        color: var(--gray-700);
+        font-style: italic;
+        flex: 1;
+      }
+      .dep-author {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+      }
+      .dep-av {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--gold), var(--gold-light));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+        flex-shrink: 0;
+        letter-spacing: 0.02em;
+      }
+      .dep-nm {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink);
+      }
+      .dep-time {
+        font-size: 11.5px;
+        font-weight: 400;
+        color: var(--gray-500);
+        margin-top: 1px;
+      }
+
+      /* ─────────────────────────────────────
+         CTA BANNER
+      ───────────────────────────────────── */
+      #cta {
+        padding: var(--sp-12) 0;
+        background: var(--ink);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      /* Subtle grain texture */
+      #cta::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 70% 50% at 50% 50%,
+            rgba(166, 124, 58, 0.14) 0%,
+            transparent 70%
+          ),
+          url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+      }
+      .cta-glow {
+        display: none;
+      }
+      .cta-inner {
+        position: relative;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 0 var(--sp-3);
+      }
+      .cta-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold-mid);
+        background: rgba(166, 124, 58, 0.12);
+        border: 1px solid rgba(166, 124, 58, 0.25);
+        padding: 5px 14px;
+        border-radius: var(--r-pill);
+        margin-bottom: var(--sp-3);
+      }
+      .cta-title {
+        font-family: "Instrument Serif", serif;
+        font-size: clamp(34px, 5.5vw, 58px);
+        font-weight: 400;
+        color: #fff;
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+        margin-bottom: 14px;
+      }
+      .cta-title span {
+        color: var(--gold-mid);
+      }
+      .cta-sub {
+        font-size: 16px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.42);
+        margin-bottom: var(--sp-5);
+        line-height: 1.7;
+      }
+      .cta-btns {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: var(--sp-5);
+      }
+      .cta-infos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 24px;
+      }
+      .cta-info {
+        font-size: 12.5px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .cta-info svg {
+        color: rgba(166, 124, 58, 0.6);
+      }
+
+      /* ─────────────────────────────────────
+         FOOTER
+      ───────────────────────────────────── */
+      footer {
+        background: var(--ink2);
+        padding: var(--sp-8) 0 var(--sp-4);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: var(--sp-5);
+        margin-bottom: var(--sp-6);
+      }
+      .footer-brand img {
+        height: 28px;
+        margin-bottom: var(--sp-2);
+        filter: invert(1) brightness(1.8);
+        opacity: 0.7;
+      }
+      .footer-desc {
+        font-size: 13px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.35);
+        line-height: 1.7;
+        max-width: 210px;
+      }
+      .footer-h {
+        font-size: 11px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.7);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .footer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .footer-links a {
+        font-size: 13px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.35);
+        transition: color var(--dur-fast);
+      }
+      .footer-links a:hover {
+        color: var(--gold-mid);
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: var(--sp-3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .footer-copy {
+        font-size: 12px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.2);
+      }
+      .footer-socials {
+        display: flex;
+        gap: 6px;
+      }
+      .social-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: var(--r-md);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 14px;
+        transition:
+          background var(--dur-fast),
+          color var(--dur-fast),
+          border-color var(--dur-fast);
+      }
+      .social-btn:hover {
+        background: var(--gold);
+        color: #fff;
+        border-color: var(--gold);
+      }
+
+      /* ─────────────────────────────────────
+         WA FLOAT
+      ───────────────────────────────────── */
+      .wa-float {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        background: #25d366;
+        color: #fff;
+        border-radius: var(--r-pill);
+        padding: 13px 20px;
+        font-size: 13.5px;
+        font-weight: 500;
+        box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+        transition:
+          transform var(--dur-fast),
+          box-shadow var(--dur-fast);
+        white-space: nowrap;
+      }
+      .wa-float:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 36px rgba(37, 211, 102, 0.5);
+      }
+      .wa-float-icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+
+      /* ─────────────────────────────────────
+         RESPONSIVE
+      ───────────────────────────────────── */
+      @media (max-width: 1024px) {
+        .serv-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 860px) {
+        .nav-links,
+        .nav-phone {
+          display: none;
+        }
+        .nav-burger {
+          display: flex;
+        }
+        .sobre-grid,
+        .dif-grid {
+          grid-template-columns: 1fr;
+          gap: var(--sp-6);
+        }
+        .sobre-float-card {
+          right: 0;
+          bottom: -16px;
+        }
+        .dep-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-inner {
+          grid-template-columns: 1fr;
+          gap: var(--sp-6);
+        }
+        .stats-right {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .serv-grid {
+          grid-template-columns: 1fr;
+        }
+        .strip-items {
+          gap: var(--sp-3);
+        }
+        .wa-float span {
+          display: none;
+        }
+        .wa-float {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav id="nav">
+      <div class="nav-inner">
+        <a href="#hero" style="margin-left: 20px"
+          ><img id="logo-nav" alt="Madresul" style="height: 34px"
+        /></a>
+        <div class="nav-links">
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#depoimentos">Depoimentos</a>
+        </div>
+        <div class="nav-right">
+          <div class="nav-phone">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"
+              />
+            </svg>
+            (85) 99654-7198
+          </div>
+          <a
+            href="https://wa.me/5585996547198"
+            target="_blank"
+            class="btn btn-gold btn-sm"
+            >Solicitar Orçamento</a
+          >
+        </div>
+        <button class="nav-burger" id="burger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MOB MENU -->
+    <div id="mob-menu">
+      <a href="#sobre" onclick="closeMob()">Sobre</a>
+      <a href="#servicos" onclick="closeMob()">Serviços</a>
+      <a href="#diferenciais" onclick="closeMob()">Diferenciais</a>
+      <a href="#depoimentos" onclick="closeMob()">Depoimentos</a>
+      <a href="#cta" onclick="closeMob()">Contato</a>
+      <a
+        href="https://wa.me/5585996547198"
+        target="_blank"
+        onclick="closeMob()"
+        class="btn btn-gold"
+        style="margin-top: 8px"
+        >Solicitar Orçamento</a
+      >
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+      <!-- Vídeo de fundo -->
+      <div class="hero-video-bg">
+        <video autoplay muted loop playsinline poster="images/hero-poster.jpg">
+          <source src="videos/hero.mp4" type="video/mp4" />
+          <source src="videos/hero.webm" type="video/webm" />
+        </video>
+      </div>
+      <div class="hero-video-overlay"></div>
+
+      <div class="hero-inner">
+        <div class="hero-left">
+          <h1 class="h1 serif rv rv-d1">
+            Diagnóstico técnico com
+            <span class="accent">clareza e elegância</span>
+          </h1>
+          <p
+            class="lead rv rv-d2"
+            style="
+              margin-top: 12px;
+              max-width: 460px;
+              color: rgba(255, 255, 255, 0.9);
+            "
+          >
+            Inspeções com drone e termografia para laudos refinados, com
+            segurança e rigor metodológico.
+          </p>
+          <div class="hero-btns rv rv-d3">
+            <a
+              href="https://wa.me/5585996547198"
+              target="_blank"
+              class="btn btn-gold btn-lg"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+                />
+                <path
+                  d="M11.999 0C5.373 0 0 5.373 0 12c0 2.115.553 4.1 1.522 5.83L.057 23.486a.5.5 0 0 0 .612.612l5.632-1.459A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm0 21.818a9.817 9.817 0 0 1-5.005-1.371l-.36-.213-3.724.966.99-3.614-.234-.371A9.819 9.819 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182c5.429 0 9.818 4.388 9.818 9.818 0 5.43-4.389 9.818-9.819 9.818z"
+                />
+              </svg>
+              Solicitar Orçamento
+            </a>
+            <a
+              href="#servicos"
+              class="btn btn-ghost btn-lg"
+              style="
+                color: rgba(255, 255, 255, 0.6);
+                border-color: rgba(255, 255, 255, 0.2);
+              "
+            >
+              Ver serviços
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+      <div class="wrap">
+        <div class="sec-header rv">
+          <div class="label">Nossos serviços</div>
+          <h2 class="h2 serif">Soluções Para Cada Edificação</h2>
+          <p class="lead">
+            Diagnóstico especializado com tecnologia avançada e metodologia
+            científica comprovada.
+          </p>
+        </div>
+        <div class="serv-grid">
+          <div class="serv-card rv">
+            <div class="serv-icon-wrap">🏢</div>
+            <div class="serv-n">01</div>
+            <div class="serv-title">Inspeção Predial</div>
+            <div class="serv-desc">
+              Avaliação técnica completa com emissão do CIP em conformidade com
+              normas ABNT vigentes.
+            </div>
+          </div>
+          <div class="serv-card rv rv-d1">
+            <div class="serv-icon-wrap">📋</div>
+            <div class="serv-n">02</div>
+            <div class="serv-title">Laudos Técnicos</div>
+            <div class="serv-desc">
+              Laudos especializados baseados em metodologias científicas com
+              precisão e confiabilidade.
+            </div>
+          </div>
+          <div class="serv-card rv rv-d2">
+            <div class="serv-icon-wrap">🚁</div>
+            <div class="serv-n">03</div>
+            <div class="serv-title">Inspeção com Drone</div>
+            <div class="serv-desc">
+              Análise de fachadas e áreas de difícil acesso com drone
+              profissional certificado.
+            </div>
+          </div>
+          <div class="serv-card rv rv-d3">
+            <div class="serv-icon-wrap">🌡️</div>
+            <div class="serv-n">04</div>
+            <div class="serv-title">Termografia</div>
+            <div class="serv-desc">
+              Detecção de vazamentos e infiltrações invisíveis ao olho humano
+              com câmera termográfica.
+            </div>
+          </div>
+          <div class="serv-card rv">
+            <div class="serv-icon-wrap">⚖️</div>
+            <div class="serv-n">05</div>
+            <div class="serv-title">Perícia Judicial</div>
+            <div class="serv-desc">
+              Assistência em perícias judiciais, vistorias e pareceres técnicos
+              especializados.
+            </div>
+          </div>
+          <div class="serv-card rv rv-d1">
+            <div class="serv-icon-wrap">🏗️</div>
+            <div class="serv-n">06</div>
+            <div class="serv-title">Assessoria Técnica</div>
+            <div class="serv-desc">
+              Consultoria para projetos, reformas, manutenção e gestão de
+              edificações.
+            </div>
+          </div>
+          <div class="serv-card rv rv-d2">
+            <div class="serv-icon-wrap">🏛️</div>
+            <div class="serv-n">07</div>
+            <div class="serv-title">Patrimônio Histórico</div>
+            <div class="serv-desc">
+              Diagnóstico especializado em edificações históricas com
+              metodologia de restauração.
+            </div>
+          </div>
+          <div class="serv-card rv rv-d3">
+            <div class="serv-icon-wrap">📐</div>
+            <div class="serv-n">08</div>
+            <div class="serv-title">Fiscalização de Obras</div>
+            <div class="serv-desc">
+              Acompanhamento técnico durante execução garantindo conformidade
+              com normas.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="wrap">
+        <div class="sobre-grid">
+          <div class="sobre-img-area rv">
+            <img
+              src="images/allefy.jpg"
+              alt="Eng. Allefy — Madresul Engenharia"
+              class="sobre-img"
+            />
+            <div class="sobre-float-card">
+              <div class="sobre-float-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                  />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                  <polyline points="10 9 9 9 8 9" />
+                </svg>
+              </div>
+              <div class="sobre-float-body">
+                <div class="sobre-float-n">170<span>+</span></div>
+                <div class="sobre-float-l">Laudos emitidos</div>
+              </div>
+            </div>
+          </div>
+          <div class="sobre-text rv rv-d1">
+            <div class="label">Sobre o engenheiro</div>
+            <h2 class="h2 serif" style="margin-bottom: 16px">
+              Eng. Allefy,<br />Especialista em Patologia das Construções
+            </h2>
+            <p class="lead">
+              Com mais de
+              <strong style="color: var(--dark)">170 laudos emitidos</strong>, o
+              engenheiro Allefy é referência em diagnóstico de edificações no
+              Ceará. Oferece análises precisas, fundamentadas em metodologias
+              científicas para identificar e solucionar anomalias em edificações
+              residenciais, comerciais e patrimônio histórico.
+            </p>
+            <div class="sobre-list">
+              <div class="sobre-item">
+                <div class="sobre-item-icon">🚁</div>
+                <div>
+                  <div class="sobre-item-title">Tecnologia de Ponta</div>
+                  <div class="sobre-item-desc">
+                    Drone e câmera termográfica para detectar anomalias
+                    invisíveis ao olho humano.
+                  </div>
+                </div>
+              </div>
+              <div class="sobre-item">
+                <div class="sobre-item-icon">⚖️</div>
+                <div>
+                  <div class="sobre-item-title">Total Independência</div>
+                  <div class="sobre-item-desc">
+                    Não realiza obras de correção — isenção técnica e
+                    imparcialidade garantidas.
+                  </div>
+                </div>
+              </div>
+              <div class="sobre-item">
+                <div class="sobre-item-icon">📋</div>
+                <div>
+                  <div class="sobre-item-title">
+                    Formação e Atualização Contínua
+                  </div>
+                  <div class="sobre-item-desc">
+                    Sólida formação acadêmica e atualização constante em normas
+                    técnicas e boas práticas internacionais.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <a
+              href="https://wa.me/5585996547198"
+              target="_blank"
+              class="btn btn-dark btn-lg"
+              >Falar com o Engenheiro Allefy</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats">
+      <div class="wrap">
+        <div class="stats-inner">
+          <!-- Esquerda: texto -->
+          <div class="stats-left rv">
+            <div class="stats-tag">Números que comprovam</div>
+            <h2 class="stats-heading">
+              Resultados reais,<br />
+              <span>comprovados</span> em<br />
+              cada laudo.
+            </h2>
+            <div class="stats-divider"></div>
+            <p class="stats-desc">
+              Do diagnóstico ao relatório final, cada projeto é conduzido com
+              rigor técnico, tecnologia de ponta e total imparcialidade —
+              garantindo segurança e valorização do seu patrimônio.
+            </p>
+            <a
+              href="https://wa.me/5585996547198"
+              target="_blank"
+              class="btn btn-gold"
+            >
+              Solicitar Orçamento
+            </a>
+          </div>
+
+          <!-- Direita: números -->
+          <div class="stats-right rv rv-d1">
+            <div class="stat-card">
+              <div class="stat-value">170<sup>+</sup></div>
+              <div class="stat-info">
+                <div class="stat-label">Laudos técnicos emitidos</div>
+                <div class="stat-sublabel">
+                  Ao longo de toda atuação no mercado
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">5.0<sup>★</sup></div>
+              <div class="stat-info">
+                <div class="stat-label">Avaliação no Google</div>
+                <div class="stat-sublabel">
+                  Nota máxima por todos os clientes
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">100<sup>%</sup></div>
+              <div class="stat-info">
+                <div class="stat-label">Conformidade com ABNT</div>
+                <div class="stat-sublabel">
+                  Todos os laudos dentro das normas vigentes
+                </div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">0</div>
+              <div class="stat-info">
+                <div class="stat-label">Conflito de interesses</div>
+                <div class="stat-sublabel">
+                  Não realizamos obras — total imparcialidade
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section id="diferenciais">
+      <div class="wrap">
+        <div class="dif-grid">
+          <div class="dif-left rv">
+            <div class="label">Por que nos escolher</div>
+            <h2 class="h2 serif" style="margin-bottom: 12px">
+              Nossos Diferenciais
+            </h2>
+            <p class="lead">
+              O que nos separa de qualquer outra empresa de engenharia no Ceará.
+            </p>
+            <div class="accordion" style="margin-top: 32px">
+              <div class="acc-item">
+                <button class="acc-trigger" onclick="toggleAcc(this)">
+                  <div class="acc-num">01</div>
+                  <span class="acc-title"
+                    >Apresentação Personalizada do Laudo</span
+                  >
+                  <div class="acc-arrow">+</div>
+                </button>
+                <div class="acc-body">
+                  <div class="acc-body-inner">
+                    Realizamos apresentação formal do relatório técnico
+                    diretamente à administração do condomínio, garantindo
+                    clareza nas recomendações e facilitando a tomada de decisão.
+                  </div>
+                </div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-trigger" onclick="toggleAcc(this)">
+                  <div class="acc-num">02</div>
+                  <span class="acc-title">Drone e Câmera Termográfica</span>
+                  <div class="acc-arrow">+</div>
+                </button>
+                <div class="acc-body">
+                  <div class="acc-body-inner">
+                    Utilizamos drone para inspeção de fachadas e câmera
+                    termográfica para detecção de vazamentos e infiltrações —
+                    identificando anomalias invisíveis ao olho humano com
+                    segurança e precisão.
+                  </div>
+                </div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-trigger" onclick="toggleAcc(this)">
+                  <div class="acc-num">03</div>
+                  <span class="acc-title">Independência e Imparcialidade</span>
+                  <div class="acc-arrow">+</div>
+                </button>
+                <div class="acc-body">
+                  <div class="acc-body-inner">
+                    Não realizamos obras de correção, garantindo total isenção
+                    técnica. Nossas recomendações são baseadas exclusivamente em
+                    critérios técnicos e científicos, sem conflitos de
+                    interesse.
+                  </div>
+                </div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-trigger" onclick="toggleAcc(this)">
+                  <div class="acc-num">04</div>
+                  <span class="acc-title">Equipe Multidisciplinar</span>
+                  <div class="acc-arrow">+</div>
+                </button>
+                <div class="acc-body">
+                  <div class="acc-body-inner">
+                    Profissionais especialistas em materiais, estruturas,
+                    impermeabilização, restauração e conservação do patrimônio
+                    histórico — análises abrangentes e soluções integradas.
+                  </div>
+                </div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-trigger" onclick="toggleAcc(this)">
+                  <div class="acc-num">05</div>
+                  <span class="acc-title">Excelência Técnica Comprovada</span>
+                  <div class="acc-arrow">+</div>
+                </button>
+                <div class="acc-body">
+                  <div class="acc-body-inner">
+                    Formação acadêmica sólida, experiência prática comprovada e
+                    atualização contínua em normas técnicas, metodologias de
+                    diagnóstico e boas práticas internacionais.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- gallery removed -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos">
+      <div class="wrap">
+        <div class="sec-header rv">
+          <div class="label">Depoimentos</div>
+          <h2 class="h2">O Que Dizem Nossos Clientes</h2>
+          <p class="lead">
+            Avaliações reais de quem confiou no nosso trabalho.
+          </p>
+        </div>
+        <div class="dep-grid">
+          <div class="dep-card rv">
+            <div class="dep-top">
+              <div class="dep-stars">★★★★★</div>
+              <span class="dep-google">Google</span>
+            </div>
+            <p class="dep-txt">
+              "Muita eficiência, compromisso e responsabilidade. O engenheiro
+              Allefy é uma sumidade de profissional. Sempre se aperfeiçoando —
+              isso faz toda a diferença. Recomendo demais!"
+            </p>
+            <div class="dep-author">
+              <div class="dep-av">HT</div>
+              <div>
+                <div class="dep-nm">Hallana Teles</div>
+                <div class="dep-time">7 meses atrás</div>
+              </div>
+            </div>
+          </div>
+          <div class="dep-card rv rv-d1">
+            <div class="dep-top">
+              <div class="dep-stars">★★★★★</div>
+              <span class="dep-google">Google</span>
+            </div>
+            <p class="dep-txt">
+              "O que mais me surpreendeu foi o cuidado em fazer com que eu
+              entendesse tudo da proposta. Muito técnico e dedicado. Super
+              recomendo."
+            </p>
+            <div class="dep-author">
+              <div class="dep-av">AA</div>
+              <div>
+                <div class="dep-nm">Alexandre RS</div>
+                <div class="dep-time">7 meses atrás</div>
+              </div>
+            </div>
+          </div>
+          <div class="dep-card rv rv-d2">
+            <div class="dep-top">
+              <div class="dep-stars">★★★★★</div>
+              <span class="dep-google">Google</span>
+            </div>
+            <p class="dep-txt">
+              "Na condição de síndico, aprendi muito sobre manutenção predial
+              durante o processo do nosso CIP. Sempre atencioso, transparente e
+              objetivo. Recomendo a todos."
+            </p>
+            <div class="dep-author">
+              <div class="dep-av">TV</div>
+              <div>
+                <div class="dep-nm">Thiago Vieira</div>
+                <div class="dep-time">1 ano atrás</div>
+              </div>
+            </div>
+          </div>
+          <div class="dep-card rv">
+            <div class="dep-top">
+              <div class="dep-stars">★★★★★</div>
+              <span class="dep-google">Google</span>
+            </div>
+            <p class="dep-txt">
+              "A Madresul Engenharia é sinônimo de qualidade, responsabilidade e
+              excelência!!"
+            </p>
+            <div class="dep-author">
+              <div class="dep-av">LV</div>
+              <div>
+                <div class="dep-nm">Lorran Victor</div>
+                <div class="dep-time">7 meses atrás</div>
+              </div>
+            </div>
+          </div>
+          <div class="dep-card rv rv-d1">
+            <div class="dep-top">
+              <div class="dep-stars">★★★★★</div>
+              <span class="dep-google">Google</span>
+            </div>
+            <p class="dep-txt">
+              "Excelente profissional e serviços de qualidade. Recomendo."
+            </p>
+            <div class="dep-author">
+              <div class="dep-av">KA</div>
+              <div>
+                <div class="dep-nm">Karol Araújo</div>
+                <div class="dep-time">7 meses atrás</div>
+              </div>
+            </div>
+          </div>
+          <div class="dep-card rv rv-d2">
+            <div class="dep-top">
+              <div class="dep-stars">★★★★★</div>
+              <span class="dep-google">Google</span>
+            </div>
+            <p class="dep-txt">
+              "Atendimento excelente, melhor empresa de engenharia!!!"
+            </p>
+            <div class="dep-author">
+              <div class="dep-av">YS</div>
+              <div>
+                <div class="dep-nm">Yohane Teles Sampaio</div>
+                <div class="dep-time">7 meses atrás</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta">
+      <div class="cta-glow"></div>
+      <div class="cta-inner">
+        <div class="cta-chip rv">🏗️ Pronto para começar?</div>
+        <h2 class="cta-title serif rv">
+          Garanta a Segurança<br />do Seu <span>Edifício</span>
+        </h2>
+        <p class="cta-sub rv">
+          Entre em contato agora e solicite seu orçamento sem compromisso.
+        </p>
+        <div class="cta-btns rv">
+          <a
+            href="https://wa.me/5585996547198"
+            target="_blank"
+            class="btn btn-wa btn-lg"
+          >
+            <svg class="wa-float-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+              />
+              <path
+                d="M11.999 0C5.373 0 0 5.373 0 12c0 2.115.553 4.1 1.522 5.83L.057 23.486a.5.5 0 0 0 .612.612l5.632-1.459A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm0 21.818a9.817 9.817 0 0 1-5.005-1.371l-.36-.213-3.724.966.99-3.614-.234-.371A9.819 9.819 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182c5.429 0 9.818 4.388 9.818 9.818 0 5.43-4.389 9.818-9.819 9.818z"
+              />
+            </svg>
+            Falar no WhatsApp
+          </a>
+          <a
+            href="mailto:madresulengenharia@gmail.com"
+            class="btn btn-outline-light btn-lg"
+            style="
+              border: 2px solid rgba(255, 255, 255, 0.2);
+              color: rgba(255, 255, 255, 0.7);
+              background: transparent;
+              padding: 16px 36px;
+              border-radius: var(--radius-pill);
+              font-size: 15px;
+              font-weight: 700;
+            "
+            >Enviar E-mail</a
+          >
+        </div>
+        <div class="cta-infos rv">
+          <span class="cta-info"
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"
+              /></svg
+            >(85) 99654-7198</span
+          >
+          <span class="cta-info"
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,13 2,6" /></svg
+            >madresulengenharia@gmail.com</span
+          >
+          <span class="cta-info"
+            ><svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" /></svg
+            >Torre Sul — Av. Des. Moreira, 1300 Sala 1006, Fortaleza-CE</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img id="logo-footer" alt="Madresul" />
+            <p class="footer-desc">
+              Referência em patologia das construções e laudos técnicos de
+              engenharia em Fortaleza, Ceará.
+            </p>
+          </div>
+          <div>
+            <div class="footer-h">Navegação</div>
+            <div class="footer-links">
+              <a href="#sobre">Sobre nós</a>
+              <a href="#servicos">Serviços</a>
+              <a href="#diferenciais">Diferenciais</a>
+              <a href="#depoimentos">Depoimentos</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-h">Serviços</div>
+            <div class="footer-links">
+              <a href="#servicos">Inspeção Predial</a>
+              <a href="#servicos">Laudos Técnicos</a>
+              <a href="#servicos">Drone e Termografia</a>
+              <a href="#servicos">Perícia Judicial</a>
+            </div>
+          </div>
+          <div>
+            <div class="footer-h">Contato</div>
+            <div class="footer-links">
+              <a href="tel:+5585996547198">(85) 99654-7198</a>
+              <a href="mailto:madresulengenharia@gmail.com"
+                >madresulengenharia@gmail.com</a
+              >
+              <a
+                href="https://instagram.com/madresul_engenhariaa"
+                target="_blank"
+                >@madresul_engenhariaa</a
+              >
+              <a href="#">Fortaleza, Ceará</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-copy"
+            >© 2025 Madresul Engenharia. Todos os direitos reservados.</span
+          >
+          <div class="footer-socials">
+            <a
+              href="https://instagram.com/madresul_engenhariaa"
+              target="_blank"
+              class="social-btn"
+              >📸</a
+            >
+            <a
+              href="https://wa.me/5585996547198"
+              target="_blank"
+              class="social-btn"
+              >💬</a
+            >
+            <a href="mailto:madresulengenharia@gmail.com" class="social-btn"
+              >✉</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WA FLOAT -->
+    <a href="https://wa.me/5585996547198" target="_blank" class="wa-float">
+      <svg class="wa-float-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+        />
+        <path
+          d="M11.999 0C5.373 0 0 5.373 0 12c0 2.115.553 4.1 1.522 5.83L.057 23.486a.5.5 0 0 0 .612.612l5.632-1.459A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm0 21.818a9.817 9.817 0 0 1-5.005-1.371l-.36-.213-3.724.966.99-3.614-.234-.371A9.819 9.819 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182c5.429 0 9.818 4.388 9.818 9.818 0 5.43-4.389 9.818-9.819 9.818z"
+        />
+      </svg>
+      <span>Solicitar Orçamento</span>
+    </a>
+
+    <script>
+      // Vídeo do hero - autoplay e placeholder
+      const video = document.querySelector("#hero video");
+      const placeholder = document.getElementById("video-placeholder");
+      const tryPlay = () => {
+        if (!video) return;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            // Autoplay bloqueado; tentaremos após interação do usuário
+          });
+        }
+      };
+
+      if (video) {
+        video.muted = true;
+        video.playsInline = true;
+
+        video.addEventListener("canplay", () => {
+          if (placeholder) placeholder.style.display = "none";
+          tryPlay();
+        });
+
+        if (video.readyState >= 3) {
+          if (placeholder) placeholder.style.display = "none";
+          tryPlay();
+        }
+
+        document.addEventListener("touchstart", tryPlay, { once: true });
+        document.addEventListener("click", tryPlay, { once: true });
+      }
+
+      // Logo
+      const LOGO = "images/logo.png";
+      ["logo-nav", "logo-footer"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.src = LOGO;
+      });
+
+      // Nav scroll
+      const nav = document.getElementById("nav");
+      window.addEventListener("scroll", () =>
+        nav.classList.toggle("scrolled", window.scrollY > 60),
+      );
+
+      // Burger
+      const mob = document.getElementById("mob-menu");
+      document.getElementById("burger").onclick = () =>
+        mob.classList.toggle("open");
+      function closeMob() {
+        mob.classList.remove("open");
+      }
+
+      // Reveal
+      const obs = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("on");
+              obs.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.07 },
+      );
+      document.querySelectorAll(".rv").forEach((el) => obs.observe(el));
+
+      // Galeria de inspeções — slider automático
+      let currentSlide = 0;
+      const totalSlides = 3;
+      function goSlide(n) {
+        currentSlide = n;
+        document.getElementById("dif-track").style.transform =
+          `translateX(-${n * 100}%)`;
+        document
+          .querySelectorAll(".dif-dot")
+          .forEach((d, i) => d.classList.toggle("active", i === n));
+      }
+      setInterval(() => goSlide((currentSlide + 1) % totalSlides), 3500);
+
+      function toggleAcc(trigger) {
+        const item = trigger.parentElement;
+        const isOpen = item.classList.contains("open");
+        document
+          .querySelectorAll(".acc-item")
+          .forEach((i) => i.classList.remove("open"));
+        document
+          .querySelectorAll(".acc-arrow")
+          .forEach((a) => (a.textContent = "+"));
+        if (!isOpen) {
+          item.classList.add("open");
+          item.querySelector(".acc-arrow").textContent = "+";
+        }
+      }
+    </script>
+  </body>
+</html>
